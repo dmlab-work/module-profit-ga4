@@ -1,0 +1,1 @@
+{"client_id":"GA1.1.1234567890.1234567890","validation_behavior":"ENFORCE_RECOMMENDATIONS","events":[{"name":"order_profit_change","params":{"transaction_id":"000000001-r2","profit":-5.5,"currency":"EUR","engagement_time_msec":1}}]}

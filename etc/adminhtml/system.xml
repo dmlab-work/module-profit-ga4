@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © DMLab. All rights reserved.
+ * Licensed under the Open Software License version 3.0 (OSL-3.0). See LICENSE.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="dmlab_profit">
+            <group id="ga4" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="1">
+                <label>Google Analytics 4</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Send Profit to Google Analytics</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Each order becomes the event "order_profit" with the parameter "profit". Revenue and purchases in Analytics do not change. Orders of visitors who refused are never sent.</comment>
+                </field>
+                <field id="test_mode" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Test Mode</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Messages go to Google's validation server, which checks their format and records nothing. These orders are not sent later.</comment>
+                </field>
+                <field id="measurement_id" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Measurement ID</label>
+                    <backend_model>DmLab\ProfitGa4\Model\Config\Backend\MeasurementId</backend_model>
+                    <comment>Of the web data stream that your site's tag uses, as G-XXXXXXXXXX.</comment>
+                </field>
+                <field id="api_secret" translate="label comment" type="obscure" sortOrder="40" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Measurement Protocol API Secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>From Admin → Data streams → your stream → Measurement Protocol API secrets. Stored encrypted.</comment>
+                </field>
+                <field id="region" translate="label comment" type="select" sortOrder="50" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Collect in</label>
+                    <source_model>DmLab\ProfitGa4\Model\Config\Source\Region</source_model>
+                    <comment>Choose EU if your property collects data in the EU.</comment>
+                </field>
+                <field id="test" translate="label comment" type="button" sortOrder="60" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Connection</label>
+                    <frontend_model>DmLab\ProfitCore\Block\Adminhtml\System\Config\TestConnection</frontend_model>
+                    <attribute type="channel">ga4</attribute>
+                    <comment>Checks the format of a message with Google's validation server. Google does not confirm the measurement ID or the secret there: after enabling, look for "order_profit" in Realtime.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
